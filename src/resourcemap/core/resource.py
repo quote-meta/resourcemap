@@ -27,6 +27,9 @@ class ResourceMap(BaseModel):
         if not exist_ok and path.exists():
             raise
 
+        if not path.parent.parent.parent.exists():
+            raise
+        path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, mode='w', encoding=encoding) as fp:
             _map = {k: str(v) for k, v in self.map.items()}
             self.format.save(fp, _map)
