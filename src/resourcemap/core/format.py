@@ -8,7 +8,7 @@ def load_json(fp):
 
 def save_json(fp, obj):
     import json
-    return json.dump(obj, fp, sort_keys=True, indent=4)
+    return json.dump(obj, fp, sort_keys=True, indent=4, ensure_ascii=False)
 
 def load_yaml(fp):
     try: 
