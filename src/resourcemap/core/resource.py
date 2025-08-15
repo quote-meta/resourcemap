@@ -27,7 +27,8 @@ class ResourceMap(BaseModel):
             raise
 
         with open(path, mode='w', encoding=encoding) as fp:
-            self.format.save(fp, self.map)
+            _map = {k: str(v) for k, v in self.map.items()}
+            self.format.save(fp, _map)
         ResourceMap.load.cache_clear()
     
     @staticmethod
