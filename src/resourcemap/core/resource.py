@@ -18,8 +18,9 @@ class ResourceMap(BaseModel):
             raise
         return self.map[key]
 
-    def set(self, key: str, path: Path):
+    def set(self, key: str, path: Path) -> 'ResourceMap':
         self.map[key] = path
+        return self
     
     def save(self, exist_ok = False, encoding='utf-8-sig'):
         path = ResourceMap.path(self.app, self.author, self.format)
