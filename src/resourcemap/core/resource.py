@@ -15,7 +15,7 @@ class ResourceMap(BaseModel):
 
     def get(self, key: str) -> Path:
         if not key in self.map:
-            raise
+            raise KeyError(key)
         return self.map[key]
 
     def set(self, key: str, path: Path) -> 'ResourceMap':
@@ -25,10 +25,10 @@ class ResourceMap(BaseModel):
     def save(self, exist_ok = False, encoding='utf-8-sig'):
         path = ResourceMap.path(self.app, self.author, self.format)
         if not exist_ok and path.exists():
-            raise
+            raise FileExistsError(path)
 
         if not path.parent.parent.parent.exists():
-            raise
+            raise FileNotFoundError(path.parent.parent.parent)
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, mode='w', encoding=encoding) as fp:
             _map = {k: str(v) for k, v in self.map.items()}
@@ -44,7 +44,7 @@ class ResourceMap(BaseModel):
     def load(app_name: str, author_name: str, encoding='utf-8-sig', format: Format=Format.JSON) -> 'ResourceMap':
         path = ResourceMap.path(app_name, author_name, format)
         if not path.exists():
-            raise
+            raise FileNotFoundError(path)
         with open(path, mode='r', encoding=encoding) as fp:
             map = format.load(fp)
         
