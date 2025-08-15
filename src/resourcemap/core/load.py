@@ -4,6 +4,8 @@ from os import PathLike
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from charset_normalizer import from_path
+
 from resourcemap.core.format import Format
 from resourcemap.core.locate import CannotCopyDefaultFileError, NoDefaultFileError, locate
 from resourcemap.core.resource import ResourceMap
@@ -30,9 +32,11 @@ def load_json(
     app_author: str = None,
     *,
     default: Optional[Traversable|Path] = None,
-    encoding='utf-8-sig'
+    encoding:str = None
 ):
-    def _loader(path: Path):
+    def _loader(path: Path, encoding=encoding):
+        if encoding is None:
+            encoding = _estimate_encoding(path)
         with open(path, mode='r', encoding=encoding) as fp:
             return Format.JSON.load(fp)
     return load(path_or_key, app_selector, app_author, default=default, loader=_loader)
@@ -43,9 +47,17 @@ def load_yaml(
     app_author: str = None,
     *,
     default: Optional[Traversable|Path] = None,
-    encoding='utf-8-sig'
+    encoding:str = None
 ):
-    def _loader(path: Path):
+    def _loader(path: Path, encoding=encoding):
+        if encoding is None:
+            encoding = _estimate_encoding(path)
         with open(path, mode='r', encoding=encoding) as fp:
             return Format.YAML.load(fp)
     return load(path_or_key, app_selector, app_author, default=default, loader=_loader)
+
+def _estimate_encoding(path: Path) -> str:
+    with open(path, 'rb') as f:
+        if f.read(3) == b'\xef\xbb\xbf':
+            return 'utf-8-sig'
+    return from_path(path).best().encoding

@@ -23,7 +23,8 @@ classifiers = [
 
 dependencies = [
     "appdirs",
-    "pydantic"
+    "pydantic",
+    "charset-normalizer"
 ]
 requires-python = ">= 3.12"
 
