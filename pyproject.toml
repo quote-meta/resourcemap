@@ -1,0 +1,47 @@
+[build-system]
+requires = ["wheel", "setuptools", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resourcemap"
+dynamic = ["version", "readme"]
+authors = [
+    { name = "quote-meta", email = "nullpo.loveletter.vbs@gmail.com" }
+]
+description = "A library for automatically loading and using the preferred configuration."
+license = { text = "Apache License 2.0" }
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+dependencies = [
+    "appdirs",
+    "pydantic"
+]
+requires-python = ">= 3.12"
+
+[project.optional-dependencies]
+ipykernel = [
+    "ipykernel"
+]
+
+yaml = [
+    "PyYAML"
+]
+
+test = [
+    "pytest",
+    "pytest-mock"
+]
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.md"]}
+
+[tool.setuptools_scm]
