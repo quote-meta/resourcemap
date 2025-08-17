@@ -21,6 +21,9 @@ class ResourceMap(BaseModel):
     def set(self, key: str|Path, path: Path) -> 'ResourceMap':
         self.map[_extract_key(Path(key))] = path
         return self
+
+    def set_default(self, key: str|Path) -> 'ResourceMap':
+        return self.set(key, Path(AppDirs(self.app, self.author).user_data_dir) / key)
     
     def save(self, exist_ok = False, encoding='utf-8-sig'):
         path = ResourceMap.path(self.app, self.author, self.format)
