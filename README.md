@@ -113,4 +113,4 @@ data_path = resmap.locate('data', RESMAP)
 ---
 
 ## 📝 License
-MIT License
+Apache License 2.0
