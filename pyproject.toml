@@ -44,4 +44,7 @@ dev = [
     "twine"
 ]
 
+[tool.setuptools.package-data]
+"resourcemap" = ["py.typed", "*.pyi"]
+
 [tool.setuptools_scm]
