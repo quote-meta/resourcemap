@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Optional
 from warnings import warn
 
-from resourcemap.core.resource import ResourceMap
+from resourcemap.core.resource import ResourceMap, _extract_key
 
 
 class UnneededAppAuthorWarning(Warning):
@@ -92,10 +92,3 @@ def _copy_file_safe(src: Path, dst: Path) -> bool:
         return True
     except:
         return False
-
-def _extract_key(path: Path) -> str:
-    name = path.name
-    parts = name.split('.')
-    if len(parts) == 1:
-        return name
-    return parts[0]

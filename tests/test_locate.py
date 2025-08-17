@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from resourcemap.core.format import Format
-from resourcemap.core.locate import CannotCopyDefaultFileError, InvalidAppSelectorError, NoDefaultFileError, UnneededAppAuthorWarning, _copy_file_safe, _extract_key, locate
+from resourcemap.core.locate import CannotCopyDefaultFileError, InvalidAppSelectorError, NoDefaultFileError, UnneededAppAuthorWarning, _copy_file_safe, locate
 from resourcemap.core.resource import ResourceMap
 
 
@@ -91,12 +91,3 @@ def test_copy_file_safe_abnormal(tmp_path, fixture_copy_file_safe):
     assert not dst.exists()
     assert not _copy_file_safe(src, dst)
     assert not dst.exists()
-
-@pytest.mark.parametrize('expected,arg', [
-    ('key', Path('key')),
-    ('key', Path('path/to/key')),
-    ('key', Path('path/to/key.json')),
-    ('key', Path('path/to/key.tar.gz')),
-])
-def test_extract_key(expected, arg):
-    assert _extract_key(arg) == expected

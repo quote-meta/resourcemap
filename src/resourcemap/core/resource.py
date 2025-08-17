@@ -18,8 +18,8 @@ class ResourceMap(BaseModel):
             raise KeyError(key)
         return self.map[key]
 
-    def set(self, key: str, path: Path) -> 'ResourceMap':
-        self.map[key] = path
+    def set(self, key: str|Path, path: Path) -> 'ResourceMap':
+        self.map[_extract_key(Path(key))] = path
         return self
     
     def save(self, exist_ok = False, encoding='utf-8-sig'):
@@ -63,3 +63,14 @@ class ResourceMap(BaseModel):
             format=format,
             map={}
         )
+
+def _extract_key(path: Path|str) -> str:
+    try:
+        _path = Path(path)
+        name = _path.name
+        parts = name.split('.')
+        if len(parts) == 1:
+            return name
+        return parts[0]
+    except:
+        return str(path)

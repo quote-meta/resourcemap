@@ -2,7 +2,7 @@ from pathlib import Path
 import pytest
 
 from resourcemap.core.format import Format
-from resourcemap.core.resource import ResourceMap
+from resourcemap.core.resource import ResourceMap, _extract_key
 
 @pytest.mark.parametrize('app', ['app', '0'])
 @pytest.mark.parametrize('author', ['author', '0'])
@@ -24,3 +24,16 @@ def test_create_set_save_load_get(fixture_mock_path, app, author, format, map):
     resmap2 = ResourceMap.load(app, author, format=format)
     for k, v in map.items():
         assert resmap2.get(k) == Path(v)
+
+@pytest.mark.parametrize('expected,arg', [
+    ('key', 'key'),
+    ('key', 'path/to/key'),
+    ('key', 'path/to/key.json'),
+    ('key', 'path/to/key.tar.gz'),
+    ('key', Path('key')),
+    ('key', Path('path/to/key')),
+    ('key', Path('path/to/key.json')),
+    ('key', Path('path/to/key.tar.gz')),
+])
+def test_extract_key(expected, arg):
+    assert _extract_key(arg) == expected

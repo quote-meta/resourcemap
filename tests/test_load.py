@@ -4,7 +4,7 @@ import pytest
 
 from resourcemap.core.format import Format
 from resourcemap.core.load import load_json, load_yaml
-from resourcemap.core.locate import InvalidAppSelectorError, NoDefaultFileError, _extract_key
+from resourcemap.core.locate import InvalidAppSelectorError, NoDefaultFileError
 from resourcemap.core.resource import ResourceMap
 
 TEST_DATA = {'key': 'value', 'answer': 42, 'multibyte': 'こんにちは'}
@@ -18,7 +18,7 @@ def create_file_for_load(path, app_name, app_author, default, format: Format, en
         format.save(fp, TEST_DATA)
     if isinstance(app_name, str) and isinstance(app_author, str):
         resmap = ResourceMap.create(app_name, app_author, Format.JSON)
-        resmap.set(_extract_key(Path(path)), path)
+        resmap.set(path, Path(path))
         resmap.save()
 
 @pytest.fixture
