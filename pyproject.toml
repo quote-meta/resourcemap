@@ -10,7 +10,7 @@ authors = [
     { name = "quote-meta", email = "nullpo.loveletter.vbs@gmail.com" }
 ]
 description = "Python package that allows you to use application resources without worrying about where they are stored."
-license-files = ["LICENSE"]
+license = "Apache-2.0"
 classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
