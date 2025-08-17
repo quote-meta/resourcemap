@@ -71,7 +71,7 @@ def locate(
         return path
     
     if app_selector is None:
-        raise InvalidAppSelectorError(app_selector, app_author)
+        raise FileNotFoundError(path)
     path = get_config_path(app_selector, app_author, _extract_key(path))
     if path.exists():
         return path
