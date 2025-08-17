@@ -8,10 +8,9 @@ dynamic = ["version", "readme"]
 authors = [
     { name = "quote-meta", email = "nullpo.loveletter.vbs@gmail.com" }
 ]
-description = "A library for automatically loading and using the preferred configuration."
-license = { text = "Apache License 2.0" }
+description = "Python package that allows you to use application resources without worrying about where they are stored."
+license-files = ["LICENSE"]
 classifiers = [
-    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
@@ -37,9 +36,11 @@ yaml = [
     "PyYAML"
 ]
 
-test = [
+dev = [
     "pytest",
-    "pytest-mock"
+    "pytest-mock",
+    "build",
+    "twine"
 ]
 
 [tool.setuptools.dynamic]
